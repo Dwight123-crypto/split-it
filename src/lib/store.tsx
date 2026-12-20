@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
-import Storage from 'expo-sqlite/kv-store';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { kv } from './kv';
 import type { Expense, Group } from './money';
 
 const GROUPS_KEY = 'splitit:groups:v1';
@@ -10,7 +10,7 @@ export const newId = () => Crypto.randomUUID();
 
 function loadJSON<T>(key: string, fallback: T): T {
   try {
-    const raw = Storage.getItemSync(key);
+    const raw = kv.getSync(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -40,12 +40,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       first.current = false;
       return;
     }
-    Storage.setItem(GROUPS_KEY, JSON.stringify(groups)).catch((e) => console.warn('save failed', e));
+    kv.set(GROUPS_KEY, JSON.stringify(groups)).catch((e) => console.warn('save failed', e));
   }, [groups]);
 
   const setCurrency = useCallback((c: string) => {
     setCurrencyState(c);
-    Storage.setItem(CURRENCY_KEY, JSON.stringify(c)).catch(() => {});
+    kv.set(CURRENCY_KEY, JSON.stringify(c)).catch(() => {});
   }, []);
 
   const updateGroup = useCallback((id: string, fn: (g: Group) => Group) => {
