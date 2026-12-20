@@ -1,9 +1,11 @@
 import { useRouter } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
 import { Body, Button, Card, Empty, Muted, Screen, Title } from '@/components/ui';
 import { computeBalances, formatMoney, settleUp, totalSpent } from '@/lib/money';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
+
+const PRIVACY_POLICY_URL = 'https://dwight123-crypto.github.io/split-it/';
 
 export default function Home() {
   const t = useTheme();
@@ -51,6 +53,10 @@ export default function Home() {
           );
         })
       )}
+
+      <Pressable accessibilityRole="link" onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} style={{ alignSelf: 'center', padding: 12, marginTop: 8 }}>
+        <Muted style={{ textDecorationLine: 'underline' }}>Privacy policy</Muted>
+      </Pressable>
     </Screen>
   );
 }
