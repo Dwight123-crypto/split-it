@@ -40,7 +40,7 @@ npm run typecheck && npx expo lint
    EAS creates and stores the upload keystore for you, and outputs a signed `.aab`.
    `android.package` is `com.russeltepino.splitit`. **It can never change after the first upload**, so edit it in `app.json` now if you want a different one.
 
-2. **Privacy policy URL:** replace `YOUR_CONTACT_EMAIL` in `docs/index.html`, then host it. For example, push this repo to GitHub and turn on Pages from the `/docs` folder.
+2. **Privacy policy URL:** hosted with GitHub Pages from `/docs`: https://dwight123-crypto.github.io/split-it/
 
 3. **Play Console → Create app:** name "Split It: Bill Splitter", App, Free. Fill in *App content* and the *Store listing* from `store-listing/listing.md`.
 
