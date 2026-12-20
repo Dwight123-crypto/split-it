@@ -1,7 +1,7 @@
 # Play Store listing: Split It
 
 ## App name (max 30)
-Split It: Bill & Expense Splitter
+Split It: Bill Splitter
 
 ## Short description (max 80)
 Split bills and trip costs with friends. See who owes whom and settle up fast.

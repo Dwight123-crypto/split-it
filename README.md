@@ -42,7 +42,7 @@ npm run typecheck && npx expo lint
 
 2. **Privacy policy URL:** replace `YOUR_CONTACT_EMAIL` in `docs/index.html`, then host it. For example, push this repo to GitHub and turn on Pages from the `/docs` folder.
 
-3. **Play Console → Create app:** name "Split It: Bill & Expense Splitter", App, Free. Fill in *App content* and the *Store listing* from `store-listing/listing.md`.
+3. **Play Console → Create app:** name "Split It: Bill Splitter", App, Free. Fill in *App content* and the *Store listing* from `store-listing/listing.md`.
 
 4. **Closed testing** (required for new personal accounts): Testing → Closed testing → create a track, add an email list of **at least 12 testers**, upload the `.aab`, and roll out. Testers must opt in through the link and **stay opted in for 14 consecutive days**.
    After the first manual upload you can submit later builds from the CLI with `npx eas-cli@latest submit -p android` (this needs a Google service account key; see the Expo docs).
